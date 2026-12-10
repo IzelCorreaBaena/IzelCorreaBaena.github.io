@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izel Correa Baena · Desarrollo Full Stack Junior</title>
+<meta name="description" content="Portfolio de Izel Correa Baena: desarrollo full stack junior con Java, Spring Boot, Kotlin y React Native, y desarrollo con agentes de IA. Gran Canaria.">
+<meta property="og:title" content="Izel Correa Baena · Desarrollo Full Stack Junior">
+<meta property="og:description" content="Proyectos con Spring Boot, Kotlin y React Native, demo online y desarrollo con agentes de IA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izelcorreabaena.github.io/">
+<meta property="og:image" content="https://izelcorreabaena.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --atlantico: #1B2A4A;
+    --atlantico-hondo: #121D36;
+    --calima: #F2B33D;
+    --tinta: #14213D;
+    --pizarra: #5B6B82;
+    --papel: #F6F8FB;
+    --linea: #DCE3EC;
+    --blanco: #FFFFFF;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ancho: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+    margin: 0;
+    font-family: var(--texto);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--tinta);
+    background: var(--papel);
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--calima); outline-offset: 3px; border-radius: 4px; }
+
+.contenedor { width: min(var(--ancho), 100% - 48px); margin-inline: auto; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; }
+h3 { font-size: 1.6rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+.saltar { position: absolute; left: -999px; top: 8px; background: var(--calima); color: var(--tinta); padding: 8px 14px; z-index: 10; }
+.saltar:focus { left: 8px; }
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--texto); font-weight: 600; font-size: 1rem;
+    padding: 14px 22px; border-radius: 10px; text-decoration: none;
+    border: 2px solid transparent; transition: background-color .15s, color .15s, border-color .15s;
+}
+.boton svg { width: 20px; height: 20px; flex-shrink: 0; }
+.boton-principal { background: var(--calima); color: var(--tinta); }
+.boton-principal:hover { background: #FFC85C; }
+.boton-claro { border-color: rgba(255,255,255,.35); color: var(--blanco); }
+.boton-claro:hover { border-color: var(--blanco); }
+.boton-oscuro { background: var(--atlantico); color: var(--blanco); }
+.boton-oscuro:hover { background: var(--atlantico-hondo); }
+.boton-borde { border-color: var(--linea); color: var(--tinta); background: var(--blanco); }
+.boton-borde:hover { border-color: var(--tinta); }
+
+/* ---------- Cabecera ---------- */
+.cabecera { background: var(--atlantico); color: var(--blanco); }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 20px; }
+.nav-marca { font-family: var(--display); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; color: rgba(255,255,255,.78); font-size: .95rem; }
+.nav ul a:hover { color: var(--blanco); }
+
+.hero { padding: 72px 0 104px; display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: end; }
+.hero h1 { font-size: clamp(3.2rem, 9vw, 7.2rem); font-weight: 700; letter-spacing: -0.045em; line-height: .92; }
+.hero h1 span { display: block; color: rgba(255,255,255,.55); }
+.hero-texto { font-size: 1.2rem; max-width: 36em; color: rgba(255,255,255,.86); margin: 32px 0 36px; }
+.hero-acciones { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hero-ficha { border-left: 2px solid rgba(255,255,255,.18); padding-left: 28px; font-size: .95rem; color: rgba(255,255,255,.8); }
+.hero-ficha dl { margin: 0; display: grid; gap: 18px; }
+.hero-ficha dt { color: rgba(255,255,255,.5); font-size: .85rem; }
+.hero-ficha dd { margin: 2px 0 0; color: var(--blanco); }
+.hero-ficha a { text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
+.disponible { display: inline-flex; align-items: center; gap: 8px; }
+.disponible::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #5DD39E; box-shadow: 0 0 0 4px rgba(93,211,158,.18); }
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 104px 0; }
+.seccion-intro { max-width: 40em; margin-bottom: 56px; }
+.seccion-intro p { color: var(--pizarra); font-size: 1.1rem; margin-top: 16px; }
+
+/* Proyecto principal */
+.destacado { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+.navegador { display: block; text-decoration: none; background: var(--blanco); border-radius: 12px; border: 1px solid var(--linea); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(27,42,74,.35); }
+.navegador-barra { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--linea); }
+.navegador-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); display: inline-block; margin-right: 2px; }
+.navegador-barra span { flex: 1; background: var(--papel); border-radius: 6px; padding: 4px 10px; font-size: .78rem; color: var(--pizarra); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.destacado-visual { position: relative; }
+.destacado > *, .segundo > *, .hero > *, .ia-cuerpo > * { min-width: 0; }
+.movil { position: absolute; right: -28px; bottom: -40px; width: 21%; border-radius: 20px; border: 6px solid var(--tinta); overflow: hidden; box-shadow: 0 20px 40px -18px rgba(20,33,61,.5); background: var(--tinta); }
+
+.proyecto-meta { color: var(--pizarra); font-size: .95rem; margin: 10px 0 20px; }
+.proyecto p { color: #2E3B55; }
+.lista-hechos { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+.lista-hechos li { padding-left: 22px; position: relative; }
+.lista-hechos li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--calima); }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.nota { font-size: .88rem; color: var(--pizarra); margin-top: 16px; }
+.nota code { background: var(--blanco); border: 1px solid var(--linea); padding: 1px 6px; border-radius: 5px; font-size: .85em; }
+
+/* aftrEvents como entrada */
+.segundo { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; margin-top: 140px; }
+.entrada {
+    background: #0F1424; color: var(--blanco); border-radius: 18px; display: grid; grid-template-columns: 1fr auto;
+    max-width: 480px; justify-self: center; width: 100%; position: relative; transform: rotate(-2.5deg);
+    box-shadow: 0 30px 60px -28px rgba(15,20,36,.6);
+}
+.entrada-cuerpo { padding: 30px 28px; }
+.entrada-cuerpo b { font-family: var(--display); font-size: 2.4rem; letter-spacing: -0.04em; display: block; line-height: 1; }
+.entrada-cuerpo small { color: rgba(255,255,255,.55); display: block; margin-top: 6px; }
+.entrada-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 28px; font-size: .85rem; }
+.entrada-datos span { color: rgba(255,255,255,.5); display: block; font-size: .75rem; }
+.entrada-qr { border-left: 2px dashed rgba(255,255,255,.25); padding: 26px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; position: relative; }
+.entrada-qr::before, .entrada-qr::after { content: ""; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--papel); }
+.entrada-qr::before { top: -12px; } .entrada-qr::after { bottom: -12px; }
+.entrada-qr a { background: var(--blanco); padding: 10px; border-radius: 8px; display: block; }
+.entrada-qr img { width: 112px; height: 112px; }
+.entrada-qr small { font-size: .72rem; color: rgba(255,255,255,.55); }
+.valida { color: #5DD39E; font-weight: 600; }
+
+/* En desarrollo */
+.en-marcha { margin-top: 140px; border-top: 1px solid var(--linea); padding-top: 40px; }
+.en-marcha h3 { font-size: 1.25rem; margin-bottom: 28px; }
+.en-marcha-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.en-marcha-lista h4 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 6px; }
+.en-marcha-lista h4 a { text-decoration: none; }
+.en-marcha-lista h4 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.en-marcha-lista p { color: var(--pizarra); margin: 0 0 8px; }
+.en-marcha-lista .tec { font-size: .9rem; color: var(--tinta); }
+
+/* ---------- IA y agentes ---------- */
+.ia { background: var(--atlantico-hondo); color: var(--blanco); }
+.ia .seccion-intro p { color: rgba(255,255,255,.72); }
+.ia-cuerpo { display: grid; grid-template-columns: 340px 1fr; gap: 64px; }
+
+.pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; gap: 26px; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+.pasos li::before { content: counter(paso); font-family: var(--display); font-weight: 700; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--calima); color: var(--calima); display: grid; place-items: center; font-size: .95rem; }
+.pasos b { display: block; font-family: var(--display); font-size: 1.1rem; margin-bottom: 2px; }
+.pasos p { color: rgba(255,255,255,.7); margin: 0; font-size: .95rem; }
+
+.diagrama { background: var(--atlantico); border-radius: 16px; padding: 30px; }
+.diagrama-cabeza { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; margin-bottom: 22px; }
+.diagrama-cabeza h3 { font-size: 1.15rem; }
+.diagrama-cabeza a { font-size: .9rem; color: rgba(255,255,255,.75); text-underline-offset: 3px; }
+.fase { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.fase-nombre { font-size: .85rem; color: rgba(255,255,255,.6); padding-top: 6px; }
+.fase-nombre b { display: block; color: var(--blanco); font-weight: 600; font-size: .95rem; }
+.carriles { display: flex; flex-wrap: wrap; gap: 8px; }
+.agente {
+    font-size: .85rem; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12); white-space: nowrap;
+}
+.agente.yo { background: var(--calima); color: var(--tinta); border-color: var(--calima); font-weight: 600; }
+.agente.revisa { border-style: dashed; }
+.paralelo { font-size: .75rem; color: var(--calima); width: 100%; }
+.diagrama-pie { margin-top: 18px; font-size: .85rem; color: rgba(255,255,255,.6); display: flex; gap: 18px; flex-wrap: wrap; }
+.diagrama-pie span::before { content: ""; display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); }
+.diagrama-pie .l-yo::before { background: var(--calima); border-color: var(--calima); }
+.diagrama-pie .l-rev::before { border-style: dashed; }
+
+.herramientas { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 10px 28px; color: rgba(255,255,255,.85); }
+.herramientas b { color: var(--blanco); font-weight: 600; }
+
+/* Animación única: las fases se encienden en orden */
+@media (prefers-reduced-motion: no-preference) {
+    .diagrama.listo .fase { animation: encender .5s ease both; }
+    .diagrama .fase { opacity: 0; }
+    .diagrama.listo .fase:nth-of-type(2) { animation-delay: .15s; }
+    .diagrama.listo .fase:nth-of-type(3) { animation-delay: .3s; }
+    .diagrama.listo .fase:nth-of-type(4) { animation-delay: .45s; }
+    .diagrama.listo .fase:nth-of-type(5) { animation-delay: .6s; }
+    .diagrama.listo .fase:nth-of-type(6) { animation-delay: .75s; }
+    .diagrama.listo .fase:nth-of-type(7) { animation-delay: .9s; }
+    .sin-js .diagrama .fase { opacity: 1; }
+}
+@keyframes encender { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tecnologías y formación ---------- */
+.stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.stack h3 { font-size: 1.05rem; margin-bottom: 12px; }
+.stack ul { list-style: none; padding: 0; margin: 0; color: #2E3B55; display: grid; gap: 6px; }
+
+.sobre { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 104px; padding-top: 56px; border-top: 1px solid var(--linea); }
+.sobre h3 { font-size: 1.25rem; margin-bottom: 14px; }
+.sobre p { color: #2E3B55; }
+.formacion b { display: block; }
+.formacion span { color: var(--pizarra); font-size: .95rem; }
+
+/* ---------- Contacto ---------- */
+.contacto { background: var(--calima); }
+.contacto .contenedor { padding: 96px 0; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.contacto h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 14em; }
+.contacto p { margin: 18px 0 0; font-size: 1.1rem; max-width: 34em; }
+.correo { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.9rem); text-decoration: none; border-bottom: 3px solid var(--tinta); display: inline-block; margin-top: 28px; }
+.correo:hover { border-bottom-color: transparent; }
+.contacto-enlaces { display: grid; gap: 12px; min-width: 220px; }
+.contacto-enlaces .boton { justify-content: center; }
+
+footer { background: var(--atlantico-hondo); color: rgba(255,255,255,.6); font-size: .88rem; padding: 26px 0; }
+footer .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: rgba(255,255,255,.85); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+    .hero, .destacado, .segundo, .ia-cuerpo, .sobre, .contacto .contenedor { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 72px; gap: 40px; }
+    .segundo .entrada { order: 2; }
+    .stack { grid-template-columns: 1fr 1fr; }
+    .movil { right: 0; }
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    .nav ul { display: none; }
+    .movil { display: none; }
+    .contacto-enlaces { min-width: 0; }
+    .seccion { padding: 72px 0; }
+    .segundo, .en-marcha { margin-top: 96px; }
+    .en-marcha-lista, .stack { grid-template-columns: 1fr; }
+    .entrada { grid-template-columns: 1fr; transform: none; }
+    .entrada-qr { border-left: 0; border-top: 2px dashed rgba(255,255,255,.25); flex-direction: row; }
+    .entrada-qr::before, .entrada-qr::after { display: none; }
+    .fase { grid-template-columns: 1fr; gap: 8px; }
+    .diagrama { padding: 22px; }
+    .boton { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body class="sin-js">
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+<header class="cabecera">
+    <div class="contenedor">
+        <nav class="nav" aria-label="Principal">
+            <a class="nav-marca" href="#">Izel Correa Baena</a>
+            <ul>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#ia">Cómo trabajo con IA</a></li>
+                <li><a href="#tecnologias">Tecnologías</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero">
+            <div>
+                <h1>Izel Correa <span>Baena</span></h1>
+                <p class="hero-texto">Desarrollo full stack junior en Gran Canaria. Hago backends con Java y Spring Boot, apps móviles con Kotlin y React Native, y trabajo con agentes de IA a los que dirijo y cuyo resultado verifico.</p>
+                <div class="hero-acciones">
+                    <a class="boton boton-principal" href="https://pedido-restaurante-production.up.railway.app" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>
+                        Probar la demo de Pedido Restaurante
+                    </a>
+                    <a class="boton boton-claro" href="cv/Izel_Correa_Baena_CV.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+                        Descargar CV
+                    </a>
+                </div>
+            </div>
+            <aside class="hero-ficha" aria-label="Datos de contacto">
+                <dl>
+                    <div><dt>Estado</dt><dd class="disponible">Buscando prácticas o puesto junior</dd></div>
+                    <div><dt>Formación</dt><dd>CFGS en Desarrollo de Aplicaciones Multiplataforma</dd></div>
+                    <div><dt>Ubicación</dt><dd>Telde, Gran Canaria</dd></div>
+                    <div><dt>En la red</dt><dd><a href="https://github.com/IzelCorreaBaena">GitHub</a> y <a href="https://www.linkedin.com/in/izel-correa">LinkedIn</a></dd></div>
+                </dl>
+            </aside>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="seccion" id="proyectos" aria-labelledby="t-proyectos">
+        <div class="contenedor">
+            <div class="seccion-intro">
+                <h2 id="t-proyectos">Proyectos</h2>
+                <p>Dos aplicaciones completas, con tests y documentadas, y dos más en desarrollo.</p>
+            </div>
+
+            <article class="destacado proyecto">
+                <div class="destacado-visual">
+                    <a class="navegador" href="https://pedido-restaurante-production.up.railway.app" target="_blank" rel="noopener" aria-label="Abrir la demo de Pedido Restaurante">
+                        <div class="navegador-barra" aria-hidden="true"><i></i><i></i><i></i><span>pedido-restaurante-production.up.railway.app</span></div>
+                        <img src="assets/03-cocina.webp" width="1280" height="860" alt="Panel de cocina con tres pedidos en distintos estados y un aviso de cuenta pedida" loading="lazy">
+                    </a>
+                    <img class="movil" src="assets/07-movil.webp" width="390" height="844" alt="La carta del restaurante vista en un móvil" loading="lazy">
+                </div>
+                <div>
+                    <h3>Pedido Restaurante</h3>
+                    <p class="proyecto-meta">Aplicación web · Proyecto en pareja, llevado a versión 1.0 por mí</p>
+                    <p>Gestión de pedidos de un restaurante con tres vistas: el cliente pide desde la mesa, cocina avanza los pedidos y administración gestiona la carta y las ventas del día.</p>
+                    <ul class="lista-hechos">
+                        <li>API REST con Spring Boot 4, JPA y MySQL, en capas con DTOs y validación</li>
+                        <li>Login con JWT y roles para cocina y administración</li>
+                        <li>33 tests, integración continua con GitHub Actions y Docker</li>
+                        <li>Desplegada en Railway y funcionando</li>
+                    </ul>
+                    <div class="acciones">
+                        <a class="boton boton-oscuro" href="https://pedido-restaurante-production.up.railway.app" target="_blank" rel="noopener">Probar la demo</a>
+                        <a class="boton boton-borde" href="https://github.com/IzelCorreaBaena/Pedido-Restaurante" target="_blank" rel="noopener">Ver el código</a>
+                    </div>
+                    <p class="nota">Para entrar como personal: <code>cocina / cocina123</code> o <code>admin / admin123</code>. La primera carga puede tardar unos segundos.</p>
+                </div>
+            </article>
+
+            <article class="segundo proyecto">
+                <div>
+                    <h3>aftrEvents</h3>
+                    <p class="proyecto-meta">App Android nativa · Proyecto de DAM</p>
+                    <p>Publica eventos de ocio nocturno, vende entradas con QR y las valida en la puerta. Cada RRPP tiene su panel con ventas y comisiones.</p>
+                    <ul class="lista-hechos">
+                        <li>Kotlin, Jetpack Compose, MVVM y Room</li>
+                        <li>Tramos de precio y control de stock atómico: nunca vende más entradas de las que hay</li>
+                        <li>Escáner con CameraX y ML Kit: cada entrada solo se puede usar una vez</li>
+                        <li>46 tests, incluidas pruebas con 60 compras simultáneas</li>
+                        <li>Desarrollada orquestando agentes de IA especializados</li>
+                    </ul>
+                    <div class="acciones">
+                        <a class="boton boton-oscuro" href="https://github.com/IzelCorreaBaena/aftrEvents" target="_blank" rel="noopener">Ver el código</a>
+                        <a class="boton boton-borde" href="#ia">Cómo la desarrollé</a>
+                    </div>
+                </div>
+                <div class="entrada" role="img" aria-label="Entrada de aftrEvents con un código QR que enlaza al repositorio">
+                    <div class="entrada-cuerpo">
+                        <b>AFTR</b>
+                        <small>Entrada general · Tramo early bird</small>
+                        <div class="entrada-datos">
+                            <div><span>Proyecto</span>aftrEvents</div>
+                            <div><span>Plataforma</span>Android</div>
+                            <div><span>Tests</span>46 en verde</div>
+                            <div><span>Estado</span><span class="valida">Entrada válida</span></div>
+                        </div>
+                    </div>
+                    <div class="entrada-qr">
+                        <a href="https://github.com/IzelCorreaBaena/aftrEvents" target="_blank" rel="noopener" aria-label="Repositorio de aftrEvents en GitHub"><img src="assets/qr-aftrevents.svg" alt=""></a>
+                        <small>Escanéalo: es el repo</small>
+                    </div>
+                </div>
+            </article>
+
+            <div class="en-marcha">
+                <h3>En desarrollo</h3>
+                <div class="en-marcha-lista">
+                    <div>
+                        <h4><a href="https://github.com/IzelCorreaBaena/gerstorpyme" target="_blank" rel="noopener">GestorPyme</a></h4>
+                        <p>App para gestionar una pequeña empresa: finanzas, facturas con IGIC e IVA, correos, calendario y contraseñas.</p>
+                        <p class="tec">Expo, React Native, TypeScript y Supabase</p>
+                    </div>
+                    <div>
+                        <h4><a href="https://github.com/IzelCorreaBaena/izbc-design" target="_blank" rel="noopener">IZBC Design</a></h4>
+                        <p>Editor de diseño gráfico multiplataforma inspirado en Photoshop e Illustrator, con lienzo y capas.</p>
+                        <p class="tec">Expo, React Native, TypeScript y Zustand</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion ia" id="ia" aria-labelledby="t-ia">
+        <div class="contenedor">
+            <div class="seccion-intro">
+                <h2 id="t-ia">Cómo trabajo con IA</h2>
+                <p>Trato a los agentes como un equipo al que dirijo: yo decido qué se construye, ellos ejecutan en paralelo y nada se da por bueno sin comprobarlo.</p>
+            </div>
+
+            <div class="ia-cuerpo">
+                <ol class="pasos">
+                    <li><div><b>Defino</b><p>Requisitos, reglas de negocio y decisiones de producto, como añadir un PIN para proteger la gestión de eventos.</p></div></li>
+                    <li><div><b>Planifico</b><p>Un agente organizador lee el código y reparte el trabajo en tareas, con los archivos de cada agente para que no se pisen.</p></div></li>
+                    <li><div><b>Ejecuto en paralelo</b><p>Agentes especializados en Kotlin, móvil, base de datos y tests trabajan a la vez, cada uno en su parte.</p></div></li>
+                    <li><div><b>Reviso</b><p>Agentes de seguridad y de revisión de código buscan fallos. Decido qué se corrige y qué no.</p></div></li>
+                    <li><div><b>Verifico</b><p>Compilación, tests, prueba completa en el emulador o el navegador, y cambios integrados con pull requests y CI.</p></div></li>
+                </ol>
+
+                <div class="diagrama" id="diagrama">
+                    <div class="diagrama-cabeza">
+                        <h3>Así se construyó aftrEvents</h3>
+                        <a href="https://github.com/IzelCorreaBaena/aftrEvents#5-cómo-se-organizó-el-trabajo" target="_blank" rel="noopener">Plan y prompts completos</a>
+                    </div>
+                    <div class="fase"><div class="fase-nombre"><b>Requisitos</b>Inicio</div><div class="carriles"><span class="agente yo">Yo: funcionalidades y límites</span></div></div>
+                    <div class="fase"><div class="fase-nombre"><b>Fase 0</b>Plan</div><div class="carriles"><span class="agente">agent-organizer</span></div></div>
+                    <div class="fase"><div class="fase-nombre"><b>Fase 1</b>Base</div><div class="carriles"><span class="paralelo">En paralelo</span><span class="agente">mobile-app-developer</span><span class="agente">kotlin-specialist</span></div></div>
+                    <div class="fase"><div class="fase-nombre"><b>Fase 2</b>Datos y tests</div><div class="carriles"><span class="agente revisa">database-optimizer</span><span class="agente">test-automator</span></div></div>
+                    <div class="fase"><div class="fase-nombre"><b>Fase 3</b>Funciones</div><div class="carriles"><span class="paralelo">En paralelo, cada uno en su carpeta</span><span class="agente">Cartel</span><span class="agente">Compra</span><span class="agente">Entradas QR</span><span class="agente">Panel RRPP</span><span class="agente">Escáner</span><span class="agente">Tramos</span></div></div>
+                    <div class="fase"><div class="fase-nombre"><b>Fase 4–5</b>Integrar y revisar</div><div class="carriles"><span class="agente">Integración</span><span class="agente revisa">security-engineer</span><span class="agente revisa">code-reviewer</span><span class="agente">debugger: 20 correcciones</span></div></div>
+                    <div class="fase"><div class="fase-nombre"><b>Final</b>Validación</div><div class="carriles"><span class="agente yo">Yo: PIN, prueba en emulador y commit</span></div></div>
+                    <div class="diagrama-pie"><span class="l-yo">Decisión mía</span><span>Agente que desarrolla</span><span class="l-rev">Agente que revisa</span></div>
+                </div>
+            </div>
+
+            <p class="herramientas"><b>Herramientas:</b> <span>Claude Code con agentes y subagentes</span> <span>OpenCode con varios modelos</span> <span>Cursor</span> <span>Claude</span> <span>ChatGPT</span></p>
+        </div>
+    </section>
+
+    <section class="seccion" id="tecnologias" aria-labelledby="t-tec">
+        <div class="contenedor">
+            <div class="seccion-intro">
+                <h2 id="t-tec">Tecnologías</h2>
+                <p>Las que he usado en proyectos reales, no solo en ejercicios.</p>
+            </div>
+            <div class="stack">
+                <div><h3>Backend</h3><ul><li>Java 21</li><li>Spring Boot y Spring Security</li><li>Spring Data JPA e Hibernate</li><li>APIs REST y JWT</li><li>Maven</li></ul></div>
+                <div><h3>Móvil y web</h3><ul><li>Kotlin y Jetpack Compose</li><li>React Native y Expo</li><li>TypeScript y JavaScript</li><li>React</li><li>HTML y CSS</li></ul></div>
+                <div><h3>Datos</h3><ul><li>MySQL y SQL</li><li>Room</li><li>Supabase</li><li>Modelado E/R</li><li>UML</li></ul></div>
+                <div><h3>Calidad y despliegue</h3><ul><li>JUnit y MockMvc</li><li>Git y GitHub</li><li>GitHub Actions</li><li>Docker</li><li>Railway y Vercel</li></ul></div>
+            </div>
+
+            <div class="sobre">
+                <div>
+                    <h3>Sobre mí</h3>
+                    <p>Me gusta llevar un proyecto de principio a fin: diseñar los datos, construir la API, la interfaz y desplegarlo. Antes de programar gestioné mi propio negocio, y eso me hace pensar en lo que necesita quien va a usar el software.</p>
+                    <p>También hago diseño gráfico, y se nota en cómo cuido las interfaces.</p>
+                </div>
+                <div class="formacion">
+                    <h3>Formación</h3>
+                    <p><b>CFGS en Desarrollo de Aplicaciones Multiplataforma</b><span>CIFP Villa de Agüimes, Gran Canaria · 2025 – actualidad</span></p>
+                    <p><b>Idiomas</b><span>Español nativo · Inglés técnico (IT y negocios)</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+        <div class="contenedor">
+            <div>
+                <h2 id="t-contacto">¿Buscas a alguien junior con ganas de construir?</h2>
+                <p>Estoy disponible para prácticas o un primer puesto en desarrollo backend o full stack, en Gran Canaria o en remoto.</p>
+                <a class="correo" href="mailto:izelcoba@gmail.com">izelcoba@gmail.com</a>
+            </div>
+            <div class="contacto-enlaces">
+                <a class="boton boton-oscuro" href="https://www.linkedin.com/in/izel-correa" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="boton boton-oscuro" href="https://github.com/IzelCorreaBaena" target="_blank" rel="noopener">GitHub</a>
+                <a class="boton boton-oscuro" href="cv/Izel_Correa_Baena_CV.pdf" download>Descargar CV</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor">
+        <span>Izel Correa Baena · Telde, Gran Canaria</span>
+        <span>Web estática en HTML y CSS · <a href="https://github.com/IzelCorreaBaena/IzelCorreaBaena.github.io">Código</a></span>
+    </div>
+</footer>
+
+<script>
+    // Una sola animación: las fases del diagrama se encienden al llegar a él.
+    document.body.classList.remove('sin-js');
+    const diagrama = document.getElementById('diagrama');
+    if ('IntersectionObserver' in window) {
+        const observador = new IntersectionObserver(entradas => {
+            if (entradas.some(e => e.isIntersecting)) {
+                diagrama.classList.add('listo');
+                observador.disconnect();
+            }
+        }, { threshold: 0.25 });
+        observador.observe(diagrama);
+    } else {
+        diagrama.classList.add('listo');
+    }
+</script>
+</body>
+</html>
